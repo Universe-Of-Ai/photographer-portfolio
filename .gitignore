@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+.zscripts/
+db/
+download/
+memory/
+upload/
+worklog.md
+*.log
+*.pid
+vexis-test-deploy
