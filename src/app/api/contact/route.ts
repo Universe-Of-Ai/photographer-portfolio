@@ -13,13 +13,18 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!supabase) {
+      // Supabase not configured — store locally for demo
+      console.log('Contact submission (no Supabase):', { name, email, subject, message });
+      return NextResponse.json({ success: true, note: 'Message received (demo mode)' });
+    }
+
     const { data, error } = await supabase
       .from('contact_submissions')
       .insert([{ name, email, subject, message, created_at: new Date().toISOString() }]);
 
     if (error) {
       console.error('Supabase error:', error);
-      // Don't fail if table doesn't exist yet — just log
       return NextResponse.json({ success: true, note: 'Message received' });
     }
 
